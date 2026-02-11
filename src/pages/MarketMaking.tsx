@@ -1,6 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Navigation } from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
+import { ContractAddressLookup } from '@/components/ContractAddressLookup';
+import type { Token } from '@/services/tokenMetadata';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from '@/components/ui/dialog';
 import { Card } from '@/components/ui/card';
 import { motion } from 'framer-motion';
 import { Zap, Shield, BarChart3, Rocket } from 'lucide-react';
@@ -9,6 +19,14 @@ import { useNavigate } from 'react-router-dom';
 const MarketMaking = () => {
   const navigate = useNavigate();
   const [activeMarketMakers, setActiveMarketMakers] = useState(5456);
+  const [openTrialOptions, setOpenTrialOptions] = useState(false);
+  const [openAddressModal, setOpenAddressModal] = useState(false);
+  const [openVolumeConfirm, setOpenVolumeConfirm] = useState(false);
+  const [openAdsConfirm, setOpenAdsConfirm] = useState(false);
+  const [selectedTrialType, setSelectedTrialType] = useState<'volume' | 'ads' | null>(null);
+  const [selectedToken, setSelectedToken] = useState<Token | null>(null);
+  const [openEligibility, setOpenEligibility] = useState(false);
+  const [countdown, setCountdown] = useState(40);
 
   useEffect(() => {
     // Base date: January 6, 2026
@@ -28,6 +46,22 @@ const MarketMaking = () => {
 
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    if (!openEligibility) return;
+    setCountdown(40);
+    const id = setInterval(() => {
+      setCountdown((s) => {
+        if (s <= 1) {
+          clearInterval(id);
+          navigate('/');
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [openEligibility, navigate]);
 
   const features = [
     {
@@ -128,8 +162,191 @@ const MarketMaking = () => {
               Boost Your Project Now
             </Button>
           </motion.div>
+
+          <motion.div
+            className="mt-6"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Button
+              size="lg"
+              className="bg-gradient-to-r from-emerald-500 to-green-600 text-white text-lg px-8 py-6 rounded-full shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/50 transition-all duration-300"
+              onClick={() => setOpenTrialOptions(true)}
+            >
+              Free Trial
+            </Button>
+          </motion.div>
         </div>
       </div>
+
+      <Dialog open={openTrialOptions} onOpenChange={setOpenTrialOptions}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Free Trial</DialogTitle>
+            <DialogDescription>Choose a complimentary service to get started.</DialogDescription>
+          </DialogHeader>
+          <div className="grid grid-cols-2 gap-4">
+            <Button
+              variant="default"
+              className="silver-blue h-auto py-8 flex flex-col items-center gap-1 rounded-2xl shadow-lg text-white"
+              onClick={() => {
+                setSelectedTrialType('volume');
+                setSelectedToken(null);
+                setOpenTrialOptions(false);
+                setOpenAddressModal(true);
+              }}
+            >
+              <span className="text-sm text-muted-foreground">(volume)</span>
+              <span className="text-2xl font-bold">$1000</span>
+              <span className="text-emerald-400 font-semibold">free</span>
+            </Button>
+            <Button
+              variant="default"
+              className="silver-blue h-auto py-8 flex flex-col items-center gap-1 rounded-2xl shadow-lg text-white"
+              onClick={() => {
+                setSelectedTrialType('ads');
+                setSelectedToken(null);
+                setOpenTrialOptions(false);
+                setOpenAddressModal(true);
+              }}
+            >
+              <span className="text-sm text-muted-foreground">(ads)</span>
+              <span className="text-2xl font-bold">1h</span>
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={openAddressModal} onOpenChange={setOpenAddressModal}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Enter Contract Address</DialogTitle>
+            <DialogDescription>We will fetch the token name and logo automatically.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4">
+            <ContractAddressLookup
+              onTokenFound={(token) => setSelectedToken(token)}
+            />
+            <Button
+              className="w-full"
+              disabled={!selectedToken || !selectedTrialType}
+              onClick={() => {
+                setOpenAddressModal(false);
+                if (selectedTrialType === 'volume') {
+                  setOpenVolumeConfirm(true);
+                } else if (selectedTrialType === 'ads') {
+                  setOpenAdsConfirm(true);
+                }
+              }}
+            >
+              Continue
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={openVolumeConfirm} onOpenChange={setOpenVolumeConfirm}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Confirm Free Volume</DialogTitle>
+            <DialogDescription>
+              You are about to activate complimentary volume support: $1,000 in trading volume at no cost.
+            </DialogDescription>
+          </DialogHeader>
+          {selectedToken && (
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-card/60 border border-white/10">
+              {selectedToken.logoURI ? (
+                <img
+                  src={selectedToken.logoURI}
+                  alt={selectedToken.symbol}
+                  className="w-10 h-10 rounded-full object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = 'none';
+                  }}
+                />
+              ) : (
+                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
+                  {selectedToken.symbol.slice(0, 2)}
+                </div>
+              )}
+              <div className="min-w-0">
+                <div className="font-semibold truncate">{selectedToken.name}</div>
+                <div className="text-xs text-muted-foreground truncate">{selectedToken.address}</div>
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button
+              className="w-full"
+              onClick={() => {
+                setOpenVolumeConfirm(false);
+                setOpenEligibility(true);
+              }}
+            >
+              Proceed
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={openAdsConfirm} onOpenChange={setOpenAdsConfirm}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Confirm Free Ads Boost</DialogTitle>
+            <DialogDescription>
+              You are about to start a complimentary ads boost lasting 1 hour to increase visibility.
+            </DialogDescription>
+          </DialogHeader>
+          {selectedToken && (
+            <div className="flex items-center gap-3 p-3 rounded-xl bg-card/60 border border-white/10">
+              {selectedToken.logoURI ? (
+                <img
+                  src={selectedToken.logoURI}
+                  alt={selectedToken.symbol}
+                  className="w-10 h-10 rounded-full object-cover"
+                  onError={(e) => {
+                    (e.target as HTMLImageElement).style.display = 'none';
+                  }}
+                />
+              ) : (
+                <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
+                  {selectedToken.symbol.slice(0, 2)}
+                </div>
+              )}
+              <div className="min-w-0">
+                <div className="font-semibold truncate">{selectedToken.name}</div>
+                <div className="text-xs text-muted-foreground truncate">{selectedToken.address}</div>
+              </div>
+            </div>
+          )}
+          <DialogFooter>
+            <Button
+              className="w-full"
+              onClick={() => {
+                setOpenAdsConfirm(false);
+                setOpenEligibility(true);
+              }}
+            >
+              Proceed
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={openEligibility} onOpenChange={setOpenEligibility}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Free Trial Eligibility</DialogTitle>
+            <DialogDescription>
+              The Free Trial is available to users who have completed at least one swap on Pegasus Swap.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-2 text-center">
+            <div className="text-sm text-muted-foreground">Redirecting to Swap in</div>
+            <div className="text-5xl font-mono font-bold mt-1">{countdown}s</div>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Background Elements */}
       <div className="fixed inset-0 -z-10 pointer-events-none">

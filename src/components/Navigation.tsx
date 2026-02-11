@@ -81,6 +81,12 @@ export const Navigation = () => {
         {/* Desktop Navigation Links & Wallet */}
         <div className="hidden md:flex items-center gap-6">
           <Link
+            to="/market-making"
+            className="text-sm font-semibold text-emerald-500 hover:text-emerald-400 transition-all"
+          >
+            Free Trial
+          </Link>
+          <Link
             to="/"
             className={`text-sm font-semibold transition-all relative pb-1 ${
               location.pathname === '/'

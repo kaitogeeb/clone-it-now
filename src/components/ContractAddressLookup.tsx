@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Loader2, Search, ExternalLink, Copy, Check } from 'lucide-react';
+import { ExternalLink, Copy, Check } from 'lucide-react';
 import { getTokenMetadata, Token, isValidSolanaAddress } from '@/services/tokenMetadata';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -18,45 +18,47 @@ export const ContractAddressLookup = ({ onTokenFound, className }: ContractAddre
   const [token, setToken] = useState<Token | null>(null);
   const [source, setSource] = useState<string>('');
   const [copied, setCopied] = useState(false);
+  const [locked, setLocked] = useState(false);
 
-  const handleLookup = async () => {
-    if (!address.trim()) {
-      toast.error('Please enter a contract address');
-      return;
-    }
-
-    if (!isValidSolanaAddress(address.trim())) {
-      toast.error('Invalid Solana address format');
-      return;
-    }
-
-    setIsLoading(true);
-    setToken(null);
-
-    try {
-      const result = await getTokenMetadata(address.trim());
-      
-      if (result.token) {
-        setToken(result.token);
-        setSource(result.source);
-        onTokenFound?.(result.token);
-        toast.success(`Token found via ${result.source}!`);
-      } else {
-        toast.error(result.error || 'Token not found');
+  useEffect(() => {
+    if (locked) return;
+    const t = setTimeout(async () => {
+      const value = address.trim();
+      if (!value) {
+        setIsLoading(false);
+        setToken(null);
+        setSource('');
+        return;
       }
-    } catch (error) {
-      console.error('Lookup error:', error);
-      toast.error('Failed to fetch token metadata');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      handleLookup();
-    }
-  };
+      if (!isValidSolanaAddress(value)) {
+        setIsLoading(false);
+        setToken(null);
+        setSource('');
+        return;
+      }
+      setIsLoading(true);
+      setToken(null);
+      try {
+        const result = await getTokenMetadata(value);
+        if (result.token) {
+          setToken(result.token);
+          setSource(result.source);
+          onTokenFound?.(result.token);
+          setLocked(true);
+          toast.success(`Token found via ${result.source}!`);
+        } else {
+          setToken(null);
+          setSource('');
+        }
+      } catch {
+        setToken(null);
+        setSource('');
+      } finally {
+        setIsLoading(false);
+      }
+    }, 400);
+    return () => clearTimeout(t);
+  }, [address, onTokenFound, locked]);
 
   const copyAddress = async () => {
     if (token?.address) {
@@ -91,17 +93,21 @@ export const ContractAddressLookup = ({ onTokenFound, className }: ContractAddre
           placeholder="Enter token contract address..."
           value={address}
           onChange={(e) => setAddress(e.target.value)}
-          onKeyDown={handleKeyDown}
           className="flex-1"
-          disabled={isLoading}
+          disabled={isLoading || locked}
         />
-        <Button onClick={handleLookup} disabled={isLoading}>
-          {isLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Search className="h-4 w-4" />
-          )}
-        </Button>
+        {locked && (
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setLocked(false);
+              setToken(null);
+              setSource('');
+            }}
+          >
+            Change Address
+          </Button>
+        )}
       </div>
 
       <AnimatePresence>
