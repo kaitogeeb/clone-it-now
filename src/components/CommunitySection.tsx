@@ -1,25 +1,14 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Copy, Check, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import pegonautCrew from "@/assets/pegonaut-crew.jpeg";
 
-const CONTRACT_ADDRESS = "7gYp6yK5hbCPsS3oAQBijYMEMBP1bzdRRD1pCHBJpump";
-
 const socials = [
-  { label: "X / Twitter", url: "https://x.com/pegonaut", icon: "𝕏" },
-  { label: "Telegram", url: "https://t.me/pegonaut", icon: "✈️" },
-  { label: "Pump.fun", url: "https://pump.fun", icon: "🎰" },
+  { label: "X / Twitter", url: "https://x.com/pspegn?s=21", icon: "𝕏" },
+  { label: "Telegram", url: "https://t.me/PEGONAUT", icon: "✈️" },
+  { label: "Pump.fun", url: "https://pump.fun/", icon: "🎰" },
 ];
 
 const CommunitySection = () => {
-  const [copied, setCopied] = useState(false);
-
-  const copyAddress = () => {
-    navigator.clipboard.writeText(CONTRACT_ADDRESS);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   return (
     <section id="join" className="py-20 border-t border-border/50">
       <div className="container mx-auto px-4 text-center">
@@ -36,22 +25,6 @@ const CommunitySection = () => {
             alt="Pegonaut crew"
             className="w-full max-w-xs rounded-2xl"
           />
-        </div>
-
-        {/* Contract Address */}
-        <div className="max-w-xl mx-auto mb-10">
-          <p className="text-xs text-muted-foreground mb-2">Contract Address</p>
-          <button
-            onClick={copyAddress}
-            className="w-full flex items-center justify-between gap-2 rounded-xl bg-card border border-border/50 px-4 py-3 text-sm font-mono text-foreground/80 hover:border-primary/30 transition-colors"
-          >
-            <span className="truncate">{CONTRACT_ADDRESS}</span>
-            {copied ? (
-              <Check className="w-4 h-4 text-primary shrink-0" />
-            ) : (
-              <Copy className="w-4 h-4 text-muted-foreground shrink-0" />
-            )}
-          </button>
         </div>
 
         {/* Social Links */}
