@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import pegonautLogo from "@/assets/pegonaut-logo.jpeg";
+import pegonautCrew from "@/assets/pegonaut-crew.jpeg";
 
 const navLinks = [
   { label: "Mission", href: "#mission" },
@@ -23,7 +23,7 @@ const Navbar = () => {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <a href="#" className="flex items-center gap-2">
-          <img src={pegonautLogo} alt="Pegonaut" className="h-8 w-8 rounded-full" />
+          <img src={pegonautCrew} alt="Pegonaut" className="h-8 w-8 rounded-full" />
           <span className="text-lg font-bold text-gradient-neon">PEGONAUT</span>
         </a>
 
