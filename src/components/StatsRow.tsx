@@ -1,14 +1,17 @@
 const stats = [
-  { icon: "🐉", label: "Born from Toly", value: "Origin" },
-  { icon: "◎", label: "Solana Native", value: "SOL" },
-  { icon: "∞", label: "Silly Energy", value: "Infinite" },
-  { icon: "🚀", label: "To The Moon", value: "Mission" },
+  { icon: "🛰️", label: "Launch Sequence", value: "Phase 1" },
+  { icon: "🌍", label: "Orbit Stabilization", value: "Phase 2" },
+  { icon: "🌌", label: "Deep Space Ops", value: "Phase 3" },
+  { icon: "🪐", label: "Unknown Territory", value: "Phase 4" },
 ];
 
 const StatsRow = () => {
   return (
     <section className="py-12 border-y border-border/50">
       <div className="container mx-auto px-4">
+        <p className="text-center text-muted-foreground text-sm mb-6">
+          Every holder is a Pegonaut. Every Pegonaut is part of the crew.
+        </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {stats.map((stat) => (
             <div

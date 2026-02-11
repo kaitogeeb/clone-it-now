@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import pegonautLogo from "@/assets/pegonaut-logo.jpeg";
 
 const navLinks = [
-  { label: "Toly", href: "#toly" },
-  { label: "Lore", href: "#lore" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Meme Maker", href: "#meme" },
-  { label: "Community", href: "#community" },
+  { label: "Mission", href: "#mission" },
+  { label: "Roadmap", href: "#roadmap" },
+  { label: "Crew", href: "#crew" },
+  { label: "Join", href: "#join" },
 ];
 
 const Navbar = () => {
@@ -16,26 +16,17 @@ const Navbar = () => {
 
   const scrollTo = (href: string) => {
     setOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <a href="#" className="flex items-center gap-2">
-          <img
-            src="https://sillydragon.wtf/logo.png"
-            alt="Silly Dragon"
-            className="h-8 w-8 rounded-full"
-            onError={(e) => {
-              (e.target as HTMLImageElement).style.display = "none";
-            }}
-          />
-          <span className="text-lg font-bold text-gradient-gold">Silly Dragon</span>
+          <img src={pegonautLogo} alt="Pegonaut" className="h-8 w-8 rounded-full" />
+          <span className="text-lg font-bold text-gradient-neon">PEGONAUT</span>
         </a>
 
-        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-6">
           {navLinks.map((link) => (
             <button
@@ -50,14 +41,13 @@ const Navbar = () => {
 
         <div className="hidden md:block">
           <Button
-            onClick={() => scrollTo("#community")}
+            onClick={() => scrollTo("#join")}
             className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
           >
-            Join the Movement
+            Join the Crew
           </Button>
         </div>
 
-        {/* Mobile Nav */}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild className="md:hidden">
             <Button variant="ghost" size="icon">
@@ -76,10 +66,10 @@ const Navbar = () => {
                 </button>
               ))}
               <Button
-                onClick={() => scrollTo("#community")}
+                onClick={() => scrollTo("#join")}
                 className="mt-4 rounded-full bg-primary text-primary-foreground font-semibold"
               >
-                Join the Movement
+                Join the Crew
               </Button>
             </div>
           </SheetContent>
