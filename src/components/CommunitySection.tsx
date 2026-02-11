@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Copy, Check, ExternalLink } from "lucide-react";
+import pegonautCrew from "@/assets/pegonaut-crew.jpeg";
 
 const CONTRACT_ADDRESS = "7gYp6yK5hbCPsS3oAQBijYMEMBP1bzdRRD1pCHBJpump";
 
 const socials = [
-  { label: "X / Twitter", url: "https://x.com/sillydragonwtf", icon: "𝕏" },
-  { label: "Telegram", url: "https://t.me/sillydragonwtf", icon: "✈️" },
+  { label: "X / Twitter", url: "https://x.com/pegonaut", icon: "𝕏" },
+  { label: "Telegram", url: "https://t.me/pegonaut", icon: "✈️" },
   { label: "Pump.fun", url: "https://pump.fun", icon: "🎰" },
 ];
 
@@ -20,14 +21,22 @@ const CommunitySection = () => {
   };
 
   return (
-    <section id="community" className="py-20 border-t border-border/50">
+    <section id="join" className="py-20 border-t border-border/50">
       <div className="container mx-auto px-4 text-center">
         <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-          Be Part of the <span className="text-gradient-gold">Movement</span>
+          📡 JOIN THE <span className="text-gradient-neon">CREW</span>
         </h2>
-        <p className="text-muted-foreground mb-10 max-w-xl mx-auto">
-          Join the Silly Dragon community and help shape the future of Solana culture.
+        <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
+          When pegs break and charts lose gravity… Pegonauts deploy. 🧑‍🚀🚀
         </p>
+
+        <div className="flex justify-center mb-10">
+          <img
+            src={pegonautCrew}
+            alt="Pegonaut crew"
+            className="w-full max-w-xs rounded-2xl"
+          />
+        </div>
 
         {/* Contract Address */}
         <div className="max-w-xl mx-auto mb-10">
@@ -38,7 +47,7 @@ const CommunitySection = () => {
           >
             <span className="truncate">{CONTRACT_ADDRESS}</span>
             {copied ? (
-              <Check className="w-4 h-4 text-accent shrink-0" />
+              <Check className="w-4 h-4 text-primary shrink-0" />
             ) : (
               <Copy className="w-4 h-4 text-muted-foreground shrink-0" />
             )}
@@ -65,11 +74,11 @@ const CommunitySection = () => {
         {/* Footer */}
         <footer className="border-t border-border/50 pt-8">
           <p className="text-sm text-muted-foreground">
-            <span className="text-gradient-gold font-semibold">Silly Dragon</span>{" "}
-            — Powering Solana Culture 🐉
+            <span className="text-gradient-neon font-semibold">PEGONAUT</span>{" "}
+            — Re-Peg the Universe 🧑‍🚀
           </p>
           <p className="text-xs text-muted-foreground/50 mt-2">
-            © 2024 Silly Dragon. All rights reserved.
+            © 2026 Pegonaut. All rights reserved.
           </p>
         </footer>
       </div>

@@ -1,55 +1,57 @@
-import { Button } from "@/components/ui/button";
+const phases = [
+  {
+    icon: "🛰️",
+    title: "Phase 1 — Launch Sequence",
+    items: ["Deploy Pegonaut", "Establish Mission Control", "First Pegonauts onboard"],
+  },
+  {
+    icon: "🌍",
+    title: "Phase 2 — Orbit Stabilization",
+    items: ["Memes intensify", "Lore spreads", "Pegonaut sightings increase"],
+  },
+  {
+    icon: "🌌",
+    title: "Phase 3 — Deep Space Operations",
+    items: ["Community-driven chaos", "Broken pegs detected", "Pegonauts dispatched"],
+  },
+  {
+    icon: "🪐",
+    title: "Phase 4 — Unknown Territory",
+    items: ["New missions appear", "Vibes remain stable", "The universe decides the rest"],
+  },
+];
 
 const LoreSection = () => {
   return (
-    <section id="lore" className="py-20 border-t border-border/50">
+    <section id="roadmap" className="py-20 border-t border-border/50">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-64 h-64 rounded-full bg-accent/10 blur-[80px]" />
-            </div>
-            <img
-              src="https://sillydragon.wtf/lore-dragon.png"
-              alt="Silly Dragon lore"
-              className="relative z-10 w-full max-w-md mx-auto rounded-2xl"
-              onError={(e) => {
-                (e.target as HTMLImageElement).src = "/placeholder.svg";
-              }}
-            />
-          </div>
+        <div className="text-center mb-12">
+          <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+            🗺️ MISSION <span className="text-gradient-neon">ROADMAP</span>
+          </h2>
+          <p className="text-muted-foreground">(VERY SERIOUS)</p>
+        </div>
 
-          <div className="space-y-6">
-            <h2 className="text-3xl sm:text-4xl font-bold">
-              End the <span className="text-gradient-solana">Duopoly</span>
-            </h2>
-            <p className="text-muted-foreground leading-relaxed">
-              The Silly Dragon isn't just a meme — it's a battle cry against the mobile duopoly.
-              When Solana launched the Saga phone, it was a bold move to break free from
-              Apple and Google's stranglehold on mobile. The Silly Dragon became the
-              symbol of this revolution.
-            </p>
-
-            <div className="rounded-xl bg-card border border-border/50 p-6 space-y-3">
-              <h3 className="text-lg font-semibold text-gradient-gold">
-                🐉 Dragon With a Mission
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                From the Solana Breakpoint stage to Twitter timelines around the world,
-                the Silly Dragon represents the community's spirit — playful yet determined,
-                silly yet serious about decentralization.
-              </p>
-            </div>
-
-            <Button
-              asChild
-              className="rounded-full bg-accent text-accent-foreground hover:bg-accent/90 px-8 font-semibold"
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {phases.map((phase) => (
+            <div
+              key={phase.title}
+              className="rounded-2xl bg-card border border-border/50 p-6 glow-card hover:border-primary/30 transition-colors"
             >
-              <a href="https://pump.fun" target="_blank" rel="noopener noreferrer">
-                Join the Revolution
-              </a>
-            </Button>
-          </div>
+              <h3 className="text-lg font-bold mb-4">
+                <span className="mr-2">{phase.icon}</span>
+                {phase.title}
+              </h3>
+              <ul className="space-y-2">
+                {phase.items.map((item) => (
+                  <li key={item} className="text-sm text-muted-foreground flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
