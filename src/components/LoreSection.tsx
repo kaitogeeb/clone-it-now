@@ -1,3 +1,5 @@
+import pegonautCrew from "@/assets/pegonaut-crew.jpeg";
+
 const phases = [
   {
     icon: "🛰️",
@@ -30,6 +32,14 @@ const LoreSection = () => {
             🗺️ MISSION <span className="text-gradient-neon">ROADMAP</span>
           </h2>
           <p className="text-muted-foreground">(VERY SERIOUS)</p>
+        </div>
+
+        <div className="flex justify-center mb-10">
+          <img
+            src={pegonautCrew}
+            alt="Pegonaut crew"
+            className="w-full max-w-xs rounded-2xl"
+          />
         </div>
 
         <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">

@@ -1,4 +1,4 @@
-import pegonautFix from "@/assets/pegonaut-fix.jpeg";
+import pegonautLogo from "@/assets/pegonaut-logo.jpeg";
 
 const TolySection = () => {
   return (
@@ -37,7 +37,7 @@ const TolySection = () => {
               <div className="w-64 h-64 rounded-full bg-primary/10 blur-[80px]" />
             </div>
             <img
-              src={pegonautFix}
+              src={pegonautLogo}
               alt="Pegonaut fixing broken pegs"
               className="relative z-10 w-full max-w-sm rounded-2xl"
             />

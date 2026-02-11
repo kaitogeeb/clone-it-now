@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
-import pegonautCrew from "@/assets/pegonaut-crew.jpeg";
+
 
 const socials = [
   { label: "X / Twitter", url: "https://x.com/pspegn?s=21", icon: "𝕏" },
@@ -18,14 +18,6 @@ const CommunitySection = () => {
         <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
           When pegs break and charts lose gravity… Pegonauts deploy. 🧑‍🚀🚀
         </p>
-
-        <div className="flex justify-center mb-10">
-          <img
-            src={pegonautCrew}
-            alt="Pegonaut crew"
-            className="w-full max-w-xs rounded-2xl"
-          />
-        </div>
 
         {/* Social Links */}
         <div className="flex flex-wrap justify-center gap-4 mb-16">
