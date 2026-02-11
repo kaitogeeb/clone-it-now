@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import pegonautLogo from "@/assets/pegonaut-logo.jpeg";
+import pegonautFix from "@/assets/pegonaut-fix.jpeg";
 
 const HeroSection = () => {
   return (
@@ -48,7 +48,7 @@ const HeroSection = () => {
             <div className="w-80 h-80 rounded-full bg-primary/15 blur-[80px]" />
           </div>
           <img
-            src={pegonautLogo}
+            src={pegonautFix}
             alt="Pegonaut - Re-Peg the Universe"
             className="relative z-10 w-full max-w-md animate-float drop-shadow-2xl rounded-2xl"
           />
