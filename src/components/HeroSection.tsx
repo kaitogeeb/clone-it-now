@@ -28,7 +28,7 @@ const HeroSection = () => {
               className="rounded-full bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-base font-semibold"
             >
               <a href="https://pump.fun" target="_blank" rel="noopener noreferrer">
-                🚀 Deploy Now
+                🚀 Get Pegonaut
               </a>
             </Button>
             <Button
